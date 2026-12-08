@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root { --bg: #F0F9FF; --card: #FFFFFF; --ink: #111827; --muted: #4B5563; --line: #DCEAF5; --soft: #E6F6FD; --link: #0B6285; color-scheme: light; }
+.dark { --bg: #0B1220; --card: #131C2E; --ink: #F3F4F6; --muted: #A7B3C6; --line: #24324A; --soft: #172A40; --link: #87CEEB; color-scheme: dark; }
+
+@theme inline {
+  --color-sky: #87CEEB; --color-night: #111827;
+  --color-bg: var(--bg); --color-card: var(--card); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-line: var(--line); --color-soft: var(--soft); --color-link: var(--link);
+  --animate-rise: rise .25s ease-out;
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+}
+
+body { background: var(--bg); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+input:not([type=checkbox]):not([type=radio]):not([type=file]), select, textarea {
+  width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: .75rem; padding: .6rem .8rem; font-size: 1rem; }
+:focus-visible { outline: 2px solid #2A9FCC; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -1,0 +1,17 @@
+# Local use. For a real deployment set APP_ENV=production, a new JWT_SECRET and database password, and put HTTPS in front.
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: campus_connect }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U postgres"], interval: 3s, retries: 20 }
+  app:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/campus_connect
+      JWT_SECRET: local-testing-secret-replace-before-deploying-123
+    volumes: [uploads:/data/uploads]
+    depends_on: { db: { condition: service_healthy } }
+volumes: { pgdata: {}, uploads: {} }

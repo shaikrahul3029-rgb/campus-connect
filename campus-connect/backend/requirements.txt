@@ -1,0 +1,6 @@
+starlette>=0.45
+uvicorn>=0.30
+pydantic>=2.7
+PyJWT>=2.8
+python-multipart>=0.0.18
+tzdata

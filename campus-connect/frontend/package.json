@@ -1,0 +1,8 @@
+{
+  "name": "campus-connect-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node build.mjs --watch", "build": "node build.mjs", "typecheck": "tsc --noEmit" },
+  "dependencies": { "react": "^19.2.0", "react-dom": "^19.2.0" },
+  "devDependencies": { "esbuild": "^0.28.0", "tailwindcss": "^4.3.0", "typescript": "^6.0.0", "@types/react": "^19.2.0", "@types/react-dom": "^19.2.0" }
+}
